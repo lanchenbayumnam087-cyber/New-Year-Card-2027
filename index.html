@@ -122,18 +122,20 @@ document.getElementById('chime').onclick=()=>{
     o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+1.5);
   });
 };
+window.addEventListener("pagehide", () => {
+  const song = document.getElementById("loveSong");
+  if (song) song.src = "";
+});
 </script>
 <section>
   <h2>A song for you ♡</h2>
   <p class="soft">A little song that reminds me of you</p>
 
   <iframe
-    width="100%"
-    height="250"
-    src="https://www.youtube.com/embed/tGv7CUutzqU"
+    id="loveSong"
+    src="https://www.youtube.com/embed/tGv7CUutzqU?autoplay=1&playsinline=1"
     title="About You - The 1975"
-    frameborder="0"
-    allow="encrypted-media; picture-in-picture"
+    allow="autoplay; encrypted-media; picture-in-picture"
     allowfullscreen>
   </iframe>
 </section></body>
